@@ -23,8 +23,8 @@ import { Image } from "astro:assets";
         <div class="date">{entry.date} {entry.current && <span class="current">Present</span>}</div>
       </>
     )}
+    <ul class="detailsList">
+      {entry.details.map((detail) => <li class="detailsListItem">{detail}</li>)}
+    </ul>
   </div>
 </div>
-<ul class="detailsList">
-  {entry.details.map((detail) => <li class="detailsListItem">{detail}</li>)}
-</ul>

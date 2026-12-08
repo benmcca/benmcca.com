@@ -94,11 +94,11 @@ export const education = [
   {
     school: "Georgia Institute of Technology",
     logo: georgiaTechLogo,
-    degree: "M.S. in Computer Science — Artificial Intelligence",
+    degree: "M.S. in Computer Science",
     credential: "OMSCS",
     date: "2025 -",
     current: true,
-    details: ["Machine Learning for Trading, Game AI"],
+    details: ["Machine Learning for Trading, Game AI, AI Ethics, Artificial Intelligence"],
   },
   {
     school: "New Jersey Institute of Technology",
@@ -120,10 +120,8 @@ export const experience = [
     date: "July '25 -",
     current: true,
     details: [
-      "Built the platform's homepage feed with cursor-based pagination, trending content, content filtering, and featured content capabilities.",
-      "Led the end-to-end development of an AI-powered conversational platform, designing chat workflows, messaging APIs, user interfaces, conversation history, caching, and automated test coverage.",
-      "Designed and implemented post commenting, content lifecycle management, and multi-user feedback systems across the database, API, and service layers.",
-      "Improved Azure security and infrastructure by remediating vulnerabilities, enforcing resource-tagging policies, provisioning staging resources, and supporting legacy-system migrations.",
+      "Working on an internal content platform for developers",
+      "Azure infrastructure",
     ],
   },
   {
@@ -132,9 +130,7 @@ export const experience = [
     logo: colgateLogo,
     date: "Sept. '23 - May '24",
     details: [
-      "Improved product data quality and consistency by using JavaScript to synchronize attributes and digital assets in Stibo PIM, improving listings across major online retailers.",
-      "Implemented product archiving to streamline lifecycle management for thousands of SKUs.",
-      "Improved customer access to nutrition facts by building a web UI to display product information online.",
+      "Web tool to display up to date nutrition information for products on online retailers",
     ],
   },
   {
@@ -143,9 +139,8 @@ export const experience = [
     logo: optumLogo,
     date: "June '24 - Aug. '24",
     details: [
-      "Migrated CI/CD pipelines from Jenkins to GitHub Actions across 60+ repositories, improving security and monitoring while eliminating legacy infrastructure dependencies.",
-      "Generated $400K in annual cost savings by eliminating licensing, storage, computing, and support costs.",
-      "Led a team of interns by facilitating daily standups and sprint retrospectives, managing the Agile board, and coordinating task assignments to ensure timely delivery.",
+      "CI/CD migration from Jenkins to GitHub Actions",
+      "Intern team scrum master",
     ],
   },
   {
@@ -154,9 +149,7 @@ export const experience = [
     logo: colgateLogo,
     date: "Sept. '23 - May '24",
     details: [
-      "Automated CSV transfers from AWS S3 to Google Drive using AWS Lambda and Google Apps Script, automatically converting incoming files to Google Sheets and eliminating manual uploads.",
-      "Collaborated with interns to build a server status dashboard with real-time Splunk data visualization, improving visibility into system uptime.",
-      "Integrated a Python script with Splunk for automated Rapid7 API data retrieval and built interactive dashboards with dynamic filters and time pickers for faster issue diagnosis.",
+      "Splunk dashboards for reporting and system monitoring",
     ],
   },
   {
@@ -165,9 +158,7 @@ export const experience = [
     logo: optumLogo,
     date: "June '23 - Aug. '23",
     details: [
-      "Designed and built a responsive internal job board using React and CSS, with drag-and-drop, filtering, and search functionality.",
-      "Built Node.js endpoints to connect the database to the frontend, enabling users to view and interact with available positions.",
-      "Implemented SQL update queries and API endpoints to persist user interactions to the database.",
+      "Developing internal job board",
     ],
   },
   {
@@ -176,9 +167,7 @@ export const experience = [
     logo: colgateLogo,
     date: "June '22 - May '23",
     details: [
-      "Used Google Apps Script to automate data reporting and maintain synchronization of Test & Production databases on Splunk.",
-      "Enhanced team efficiency by creating workflow tools and scripts to reduce manual tasks, resulting in improved ticket completion rates.",
-      "Utilized Stonebranch to schedule and manage IT processes held on SAP and Linux servers.",
+      "Creating scheduled jobs to automate reporting and manual IT work",
     ],
   },
   {
@@ -187,8 +176,7 @@ export const experience = [
     logo: bdLogo,
     date: "Sept. '20 - May '21",
     details: [
-      "Built a desktop application using OpenCV to analyze videos of rubber samples under increasing tensile stress.",
-      "Analyzed test data with Pandas to identify material strengths and weaknesses, informing the development of medical syringes.",
+      "Computer-vision tool for analyzing material stress tests for syringe development",
     ],
   },
 ];

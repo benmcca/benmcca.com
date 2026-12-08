@@ -27,12 +27,14 @@
   max-width: 100%;
   height: auto;
   display: block;
+  border-radius: 4px;
   transform: rotate(-2deg);
   transition: 0.05s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
 }
 
 .about-text {
   font-size: 18px;
+  line-height: 1.4;
 }
 
 .about-headline {
@@ -65,7 +67,6 @@
 
 .about-text span {
   color: rgb(255, 253, 122);
-  cursor: pointer;
   font-weight: bold;
 }
 
@@ -90,14 +91,15 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  color: inherit;
   background-color: transparent;
   border: 1px solid #444;
   border-radius: 10px;
   box-sizing: border-box;
   padding: 15px;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.08s ease,
+    border-color 0.08s ease;
 }
 
 @media only screen and (min-width: 1800px) {
@@ -134,22 +136,6 @@
   margin-top: 5px;
 }
 
-.project-title a {
-  color: rgb(255, 253, 122);
-}
-
-.project-title a:visited {
-  color: rgb(255, 253, 122);
-}
-
-.project-title a:hover {
-  color: rgb(255, 253, 122);
-}
-
-.project-title a:active {
-  color: rgb(255, 253, 122);
-}
-
 .project-dates {
   color: #b6b6b6;
   font-weight: bold;
@@ -159,6 +145,7 @@
 
 .project-description {
   font-size: 18px;
+  line-height: 1.4;
 }
 
 .experience-section {
@@ -210,6 +197,13 @@
   padding-left: 30px;
 }
 
+/* Heading margin pushes the side rule down; nudge only the first entry below it. */
+@media only screen and (min-width: 1025px) {
+  .experience-section .section-text > :first-child {
+    margin-top: 18px;
+  }
+}
+
 .experience-section .school {
   font-weight: bold;
   font-size: 25px;
@@ -245,6 +239,7 @@
 
 .company-logo {
   width: 70px;
+  max-width: none;
   height: auto;
   margin-right: 10px;
   border-radius: 3px;
@@ -254,6 +249,12 @@
   display: flex;
   justify-content: center; /* horizontally center */
   height: fit-content;
+  flex-shrink: 0;
+}
+
+.title-section {
+  flex: 1;
+  min-width: 0;
 }
 
 .positionName .company {
@@ -273,11 +274,13 @@
   list-style-type: none; /* Remove default list styles */
   padding: 0;
   padding-bottom: 15px;
-  margin: 0;
+  margin: 10px 0 0;
 }
 
 .detailsList li {
   font-size: 18px;
+  line-height: 1.4;
+  font-weight: normal;
   padding-left: 20px; /* Space for the list item marker */
   margin-bottom: 8px; /* Add some bottom margin for spacing between items */
   background: url("../img/listIcon.jpg") no-repeat left 2px; /* Set custom image as background */

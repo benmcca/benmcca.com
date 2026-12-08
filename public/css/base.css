@@ -39,6 +39,7 @@ a:visited {
   --bar-height: 8px;
   --hamburger-gap: 6px;
   --hamburger-height: calc(var(--bar-height) * 3 + var(--hamburger-gap) * 2);
+  --menubar-height: calc(5vh + 2rem);
 }
 
 /* scrollbar styling for vertical scrollbar */
@@ -127,16 +128,20 @@ a:visited {
   position: sticky;
   top: 0;
   z-index: 90;
+  display: flex;
+  align-items: center;
   transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
   translate: 0%;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding-top: 0;
+  padding-bottom: 0;
   background-color: rgb(0, 0, 0);
-  height: calc(5vh + 4rem);
+  height: var(--menubar-height);
   width: 100%;
 }
 
 .menubar a {
+  display: flex;
+  align-items: center;
   padding-left: 25px;
   padding-right: 25px;
 }
@@ -149,11 +154,12 @@ a:visited {
 .navbar-social-links {
   display: flex;
   position: fixed;
-  top: 35px;
+  top: calc(var(--menubar-height) / 2);
   right: 20px;
   z-index: 100;
   align-items: center;
   gap: 12px;
+  transform: translateY(-50%);
 }
 
 .navbar-social-links a {
@@ -170,6 +176,7 @@ a:visited {
 }
 
 .menubar img {
+  display: block;
   height: 50px;
   width: auto;
   transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
