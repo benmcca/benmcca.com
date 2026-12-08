@@ -176,7 +176,7 @@ export const experience = [
     logo: bdLogo,
     date: "Sept. '20 - May '21",
     details: [
-      "Computer-vision tool for analyzing material stress tests for syringe development",
+      "Computer vision tool for syringe development",
     ],
   },
 ];
