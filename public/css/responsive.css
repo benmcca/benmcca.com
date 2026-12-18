@@ -118,11 +118,6 @@
     width: 80vw;
   }
 
-  .projects-container {
-    grid-template-columns: 1fr;
-    max-width: 380px;
-    margin: 0 auto;
-  }
 
   .experience-section .experience-section-logo {
     width: 90vw;
@@ -353,11 +348,6 @@
     margin-right: 5vw;
   }
 
-  .projects-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 780px;
-    margin: 0 auto;
-  }
 
   .experience-section .experience-section-logo {
     width: 80vw;

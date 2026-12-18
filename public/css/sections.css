@@ -83,16 +83,35 @@
 }
 
 .projects-container {
-  display: grid;
-  grid-template-columns: repeat(2, 500px);
+  --project-gap: 16px;
+  --project-card-min: 340px;
+  --project-card-max: 680px;
+  --project-columns: 2;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: var(--project-gap);
+  width: 100%;
+  max-width: calc(
+    var(--project-columns) * var(--project-card-max) +
+      (var(--project-columns) - 1) * var(--project-gap)
+  );
+  margin-inline: auto;
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  flex: 0 0
+    calc(
+      (100% - (var(--project-columns) - 1) * var(--project-gap)) /
+        var(--project-columns)
+    );
+  width: calc(
+    (100% - (var(--project-columns) - 1) * var(--project-gap)) /
+      var(--project-columns)
+  );
+  max-width: 100%;
   color: inherit;
   background-color: transparent;
   border: 1px solid #444;
@@ -102,12 +121,6 @@
   transition:
     background-color 0.08s ease,
     border-color 0.08s ease;
-}
-
-@media only screen and (min-width: 1800px) {
-  .projects-container {
-    grid-template-columns: repeat(4, 300px);
-  }
 }
 
 .project-card:hover {

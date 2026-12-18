@@ -158,6 +158,57 @@ const setupPressAnimations = () => {
   });
 };
 
+const balancedProjectColumns = (count, maxColumns) => {
+  const max = Math.min(Math.max(maxColumns, 1), count);
+  let columns = max;
+
+  while (columns > 1) {
+    const lastRow = count % columns || columns;
+    const narrower = columns - 1;
+    if (narrower <= maxColumns / 2) break;
+
+    const narrowerLastRow = count % narrower || narrower;
+    const emptierLastRow = narrower - narrowerLastRow < columns - lastRow;
+    if (lastRow * 2 <= columns && emptierLastRow) {
+      columns = narrower;
+      continue;
+    }
+    break;
+  }
+
+  return columns;
+};
+
+const balanceProjectRows = () => {
+  const container = document.querySelector(".projects-container");
+  if (!container) return;
+
+  const count = container.childElementCount;
+  const available = container.parentElement?.clientWidth ?? 0;
+  if (!count || !available) return;
+
+  const styles = getComputedStyle(container);
+  const gap = parseFloat(styles.getPropertyValue("--project-gap")) || 16;
+  const minCard = parseFloat(styles.getPropertyValue("--project-card-min")) || 340;
+  const maxCard = parseFloat(styles.getPropertyValue("--project-card-max")) || 680;
+  const widthFor = (columns) => (available - (columns - 1) * gap) / columns;
+
+  let columns = 1;
+  while (columns < count) {
+    const roomForAnother =
+      widthFor(columns) > maxCard && widthFor(columns + 1) >= minCard;
+    if (!roomForAnother) break;
+    columns += 1;
+  }
+
+  container.style.setProperty(
+    "--project-columns",
+    String(balancedProjectColumns(count, columns)),
+  );
+};
+
 setupNavigation();
 setupAboutImage();
 setupPressAnimations();
+balanceProjectRows();
+window.addEventListener("resize", balanceProjectRows);

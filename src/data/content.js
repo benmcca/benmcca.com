@@ -7,6 +7,7 @@ import linkedinIcon from "../assets/images/linkedinIcon.svg";
 import githubIcon from "../assets/images/githubIcon.svg";
 import youtubeIcon from "../assets/images/youtubeIcon.svg";
 import mailIcon from "../assets/images/mailIcon.svg";
+import tesseraThumbnail from "../assets/images/tesseraThumbnail.jpg";
 import artPortfolioThumbnail from "../assets/images/artPortfolioThumbnail.jpeg";
 import spotifyComputerVisionThumbnail from "../assets/images/spotifyComputerVisionThumbnail.jpeg";
 import digiFitThumbnail from "../assets/images/DigiFit.png";
@@ -62,6 +63,14 @@ export const socialLinks = [
 ];
 
 export const projects = [
+  {
+    title: "tessera",
+    date: "Dec. '26",
+    href: "https://benmakes.vercel.app/26",
+    image: tesseraThumbnail,
+    description:
+      "A collection of photographs from Japan, captured on a digicam and brought together in my first published photo book.",
+  },
   {
     title: "Art Portfolio",
     date: "Sept. '26",
