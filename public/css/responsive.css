@@ -575,6 +575,18 @@
   }
 }
 
+@media only screen and (min-width: 1451px) {
+  .centered-content .helloImage {
+    max-width: min(40vw, 800px);
+  }
+}
+
+@media only screen and (min-width: 1451px) and (max-height: 850px) {
+  .centered-content .helloImage {
+    max-width: min(30vw, 520px);
+  }
+}
+
 @media only screen and (min-width: 2500px) {
   .content-container {
     margin-left: 400px;
