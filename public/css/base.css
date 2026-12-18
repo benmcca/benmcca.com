@@ -5,7 +5,7 @@ html {
   margin: 0;
   padding: 0;
   background-color: black;
-  color: white;
+  color: rgb(230, 230, 230);
   font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -27,7 +27,7 @@ img {
 
 a {
   text-decoration: none;
-  color: white;
+  color: rgb(230, 230, 230);
 }
 
 a:visited {
