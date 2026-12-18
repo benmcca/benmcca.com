@@ -139,7 +139,7 @@
 }
 
 .project-dates {
-  color: #b6b6b6;
+  color: rgb(176, 176, 176);
   font-weight: bold;
   font-size: 16px;
   margin-bottom: 5px;
@@ -212,7 +212,7 @@
 }
 
 .experience-section .degree {
-  color: rgb(222, 222, 222);
+  color: rgb(176, 176, 176);
   font-weight: bold;
   font-size: 16px;
   margin-bottom: 10px;
@@ -221,7 +221,7 @@
 .experience-section .degree .grad {
   font-weight: bold;
   font-style: italic;
-  color: rgb(222, 222, 222);
+  color: rgb(176, 176, 176);
 }
 
 .schoolName {
@@ -261,12 +261,12 @@
 
 .positionName .company {
   font-size: 18px;
-  color: rgb(222, 222, 222);
+  color: rgb(176, 176, 176);
   font-style: italic;
 }
 
 .positionName .date {
-  color: rgb(205, 205, 205);
+  color: rgb(176, 176, 176);
   font-size: 16px;
   font-style: italic;
   padding-top: 2px;
