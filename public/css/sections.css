@@ -53,8 +53,10 @@
 }
 
 .iconImg {
+  display: block;
   width: 30px;
   height: 30px;
+  flex: none;
   object-fit: contain;
   margin-left: 0;
   transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);

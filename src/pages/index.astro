@@ -59,9 +59,9 @@ const optimizedAboutImages = Object.fromEntries(
           <div class="about-text">
             <div class="about-headline">
                   <span class="me" data-about-image={optimizedAboutImages.default.optimized.src} data-rotation={optimizedAboutImages.default.rotation} tabindex="0">Ben McCabe</span>
-              {profileSocialLinks.map((link) => (
-                <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noreferrer" : undefined} aria-label={link.label}>
-                  <Image class="iconImg" src={link.image} alt={link.label} />
+              {profileSocialLinks.map(({ label, href, image: Icon }) => (
+                <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} aria-label={label}>
+                  <Icon class="iconImg" />
                 </a>
               ))}
             </div>
@@ -101,6 +101,7 @@ const optimizedAboutImages = Object.fromEntries(
         <div class="contactLinks">
           <a href="https://www.linkedin.com/in/benmcca/" target="_blank" rel="noreferrer">linkedin</a>
           <a href="https://github.com/benmcca" target="_blank" rel="noreferrer">github</a>
+          <a href="https://youtube.com/@benmcca?si=Kcmm_MvctYVRqAcA" target="_blank" rel="noreferrer">youtube</a>
         </div>
       </section>
     </div>

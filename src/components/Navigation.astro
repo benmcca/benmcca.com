@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import navLogo from "../assets/images/navLogo.jpg";
 
 const navbarSocialLinks = socialLinks.filter(({ label }) =>
-  ["LinkedIn", "GitHub"].includes(label),
+  ["LinkedIn", "GitHub", "YouTube"].includes(label),
 );
 ---
 
@@ -25,9 +25,9 @@ const navbarSocialLinks = socialLinks.filter(({ label }) =>
   </nav>
 </aside>
 <div class="navbar-social-links">
-  {navbarSocialLinks.map((link) => (
-    <a href={link.href} target="_blank" rel="noreferrer" aria-label={link.label}>
-      <Image class="iconImg" src={link.image} alt={link.label} draggable="false" />
+  {navbarSocialLinks.map(({ label, href, image: Icon }) => (
+    <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+      <Icon class="iconImg" />
     </a>
   ))}
 </div>

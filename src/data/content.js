@@ -3,9 +3,10 @@ import aboutHeader from "../assets/images/aboutHeader.jpg";
 import projectsHeader from "../assets/images/projectsHeader.jpeg";
 import experienceHeader from "../assets/images/experienceHeader.jpg";
 import contactHeader from "../assets/images/contactHeader.jpg";
-import linkedinIcon from "../assets/images/linkedinIcon.png";
-import githubIcon from "../assets/images/githubIcon.png";
-import mailIcon from "../assets/images/mailIcon.png";
+import linkedinIcon from "../assets/images/linkedinIcon.svg";
+import githubIcon from "../assets/images/githubIcon.svg";
+import youtubeIcon from "../assets/images/youtubeIcon.svg";
+import mailIcon from "../assets/images/mailIcon.svg";
 import artPortfolioThumbnail from "../assets/images/artPortfolioThumbnail.jpeg";
 import spotifyComputerVisionThumbnail from "../assets/images/spotifyComputerVisionThumbnail.jpeg";
 import digiFitThumbnail from "../assets/images/DigiFit.png";
@@ -47,6 +48,11 @@ export const socialLinks = [
     label: "GitHub",
     href: "https://github.com/benmcca",
     image: githubIcon,
+  },
+  {
+    label: "YouTube",
+    href: "https://youtube.com/@benmcca?si=Kcmm_MvctYVRqAcA",
+    image: youtubeIcon,
   },
   {
     label: "Email",
