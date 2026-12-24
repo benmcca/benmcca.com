@@ -135,7 +135,7 @@ export const experience = [
     date: "July '25 -",
     current: true,
     details: [
-      "Working on an internal content platform for developers",
+      "Internal forum and knowledge base platform for developers",
       "Azure infrastructure",
     ],
   },
