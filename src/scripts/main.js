@@ -193,13 +193,20 @@ const balanceProjectRows = () => {
   const maxCard = parseFloat(styles.getPropertyValue("--project-card-max")) || 680;
   const widthFor = (columns) => (available - (columns - 1) * gap) / columns;
 
-  let columns = 1;
-  while (columns < count) {
-    const roomForAnother =
-      widthFor(columns) > maxCard && widthFor(columns + 1) >= minCard;
-    if (!roomForAnother) break;
-    columns += 1;
+  let fitting = 1;
+  while (fitting < count && widthFor(fitting + 1) >= minCard) {
+    fitting += 1;
   }
+
+  let needed = 1;
+  while (needed < count) {
+    const roomForAnother =
+      widthFor(needed) > maxCard && widthFor(needed + 1) >= minCard;
+    if (!roomForAnother) break;
+    needed += 1;
+  }
+
+  const columns = fitting === count && needed < count ? needed : fitting;
 
   container.style.setProperty(
     "--project-columns",
