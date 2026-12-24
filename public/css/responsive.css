@@ -118,6 +118,9 @@
     width: 80vw;
   }
 
+  .project-title {
+    font-size: 20px;
+  }
 
   .experience-section .experience-section-logo {
     width: 90vw;
@@ -344,6 +347,10 @@
     margin-right: 5vw;
   }
 
+
+  .project-title {
+    font-size: 20px;
+  }
 
   .experience-section .experience-section-logo {
     width: 80vw;
