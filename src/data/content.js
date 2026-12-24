@@ -113,7 +113,7 @@ export const education = [
     credential: "OMSCS",
     date: "2025 -",
     current: true,
-    details: ["Machine Learning for Trading, Game AI, AI Ethics, Artificial Intelligence"],
+    details: ["Artificial Intelligence, Machine Learning for Trading, Game AI, AI Ethics"],
   },
   {
     school: "New Jersey Institute of Technology",
