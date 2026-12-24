@@ -1,11 +1,25 @@
 @import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
+:root {
+  --bar-width: 0px;
+  --bar-height: 8px;
+  --hamburger-gap: 6px;
+  --hamburger-height: calc(var(--bar-height) * 3 + var(--hamburger-gap) * 2);
+  --menubar-height: calc(5vh + 2rem);
+  --section-gap: 6em;
+  --text: rgb(230, 230, 230);
+  --muted: rgb(176, 176, 176);
+  --accent-yellow: rgb(255, 253, 122);
+  --ease: cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  --hover-transition: 0.2s all var(--ease);
+}
+
 body,
 html {
   margin: 0;
   padding: 0;
   background-color: black;
-  color: rgb(230, 230, 230);
+  color: var(--text);
   font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -27,20 +41,11 @@ img {
 
 a {
   text-decoration: none;
-  color: rgb(230, 230, 230);
+  color: var(--text);
 }
 
 a:visited {
   color: inherit;
-}
-
-:root {
-  --bar-width: 0px;
-  --bar-height: 8px;
-  --hamburger-gap: 6px;
-  --hamburger-height: calc(var(--bar-height) * 3 + var(--hamburger-gap) * 2);
-  --menubar-height: calc(5vh + 2rem);
-  --accent-yellow: rgb(255, 253, 122);
 }
 
 /* scrollbar styling for vertical scrollbar */
@@ -95,7 +100,7 @@ a:visited {
   width: var(--bar-width);
   height: var(--bar-height);
   background-color: white;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
   transform-origin: left center;
   border-radius: 0;
 }
@@ -131,7 +136,7 @@ a:visited {
   z-index: 90;
   display: flex;
   align-items: center;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
   translate: 0%;
   padding-top: 0;
   padding-bottom: 0;
@@ -169,25 +174,14 @@ a:visited {
   line-height: 0;
 }
 
-.navbar-social-links .iconImg {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  margin-left: 0px;
-}
-
 .menubar img {
   display: block;
   height: 50px;
   width: auto;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
 }
 
-.menubar img:hover {
-  scale: 1.05;
-  filter: sepia(100%) saturate(600%);
-}
-
+.menubar img:hover,
 .menubar a.is-active img {
   scale: 1.05;
   filter: sepia(100%) saturate(600%);
@@ -218,7 +212,7 @@ a:visited {
   width: auto;
   max-width: 40vw;
   height: auto;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
 }
 
 .helloImage:hover {

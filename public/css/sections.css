@@ -2,10 +2,6 @@
   min-height: 70vh;
 }
 
-:root {
-  --section-gap: 6em;
-}
-
 .about-section .about-section-logo {
   width: 45vw;
   max-width: 900px;
@@ -29,10 +25,12 @@
   display: block;
   border-radius: 4px;
   transform: rotate(-2deg);
-  transition: 0.05s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: 0.05s all var(--ease);
 }
 
-.about-text {
+.about-text,
+.project-description,
+.detailsList li {
   font-size: 18px;
   line-height: 1.4;
 }
@@ -59,7 +57,7 @@
   flex: none;
   object-fit: contain;
   margin-left: 0;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
 }
 
 .iconImg:hover {
@@ -72,7 +70,9 @@
   font-weight: bold;
 }
 
-.projects-section {
+.projects-section,
+.experience-section,
+.contact-section {
   margin-top: var(--section-gap);
 }
 
@@ -118,7 +118,6 @@
   background-color: transparent;
   border: 1px solid #444;
   border-radius: 10px;
-  box-sizing: border-box;
   padding: 15px;
   isolation: isolate;
   transition: border-color 0.08s ease;
@@ -177,20 +176,15 @@
   margin-top: 5px;
 }
 
-.project-dates {
-  color: rgb(176, 176, 176);
+.project-dates,
+.experience-section .degree {
+  color: var(--muted);
   font-weight: bold;
   font-size: 16px;
+}
+
+.project-dates {
   margin-bottom: 5px;
-}
-
-.project-description {
-  font-size: 18px;
-  line-height: 1.4;
-}
-
-.experience-section {
-  margin-top: var(--section-gap);
 }
 
 .experience-section .experience-section-logo {
@@ -206,7 +200,7 @@
   font-weight: bold;
   text-decoration: underline;
   font-style: italic;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
 }
 
 .resume-button:hover {
@@ -231,7 +225,7 @@
   padding-left: 30px;
   padding-right: 30px;
   text-align: right;
-  border-right: 1px solid rgb(176, 176, 176);
+  border-right: 1px solid var(--muted);
 }
 
 .experience-section .section-text {
@@ -245,37 +239,27 @@
   }
 }
 
-.experience-section .school {
+.experience-section .school,
+.positionName {
   font-weight: bold;
   font-size: 25px;
 }
 
 .experience-section .degree {
-  color: rgb(176, 176, 176);
-  font-weight: bold;
-  font-size: 16px;
   margin-bottom: 10px;
 }
 
 .experience-section .degree .grad {
   font-weight: bold;
   font-style: italic;
-  color: rgb(176, 176, 176);
+  color: var(--muted);
 }
 
-.schoolName {
-  display: flex;
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
+.schoolName,
 .positionName {
-  font-weight: bold;
-  font-size: 25px;
-  padding-top: 10px;
+  display: flex;
   padding-top: 10px;
   padding-bottom: 10px;
-  display: flex;
 }
 
 .company-logo {
@@ -298,16 +282,18 @@
   min-width: 0;
 }
 
-.positionName .company {
-  font-size: 18px;
-  color: rgb(176, 176, 176);
+.positionName .company,
+.positionName .date {
+  color: var(--muted);
   font-style: italic;
 }
 
+.positionName .company {
+  font-size: 18px;
+}
+
 .positionName .date {
-  color: rgb(176, 176, 176);
   font-size: 16px;
-  font-style: italic;
   padding-top: 2px;
 }
 
@@ -319,17 +305,11 @@
 }
 
 .detailsList li {
-  font-size: 18px;
-  line-height: 1.4;
   font-weight: normal;
   padding-left: 20px; /* Space for the list item marker */
   margin-bottom: 8px; /* Add some bottom margin for spacing between items */
   background: url("../img/listIcon.jpg") no-repeat left 2px; /* Set custom image as background */
   background-size: 14px 14px; /* Set the size of the background image */
-}
-
-.contact-section {
-  margin-top: var(--section-gap);
 }
 
 .contact-section .contact-section-logo {
@@ -352,7 +332,7 @@
   font-size: 40px;
   font-weight: bold;
   font-style: italic;
-  transition: 0.2s all cubic-bezier(0.17, 0.75, 0.58, 0.95);
+  transition: var(--hover-transition);
 }
 
 .contactLinks a:hover,
