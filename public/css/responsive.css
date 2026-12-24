@@ -226,10 +226,6 @@
     text-align: center;
   }
 
-  .contactLinks a:hover {
-    filter: sepia(100%) saturate(600%);
-  }
-
   .raven {
     max-width: 40vw;
     margin-top: 4vh;
@@ -450,10 +446,6 @@
     font-size: 4.5vw;
   }
 
-  .contactLinks a:hover {
-    filter: sepia(100%) saturate(600%);
-  }
-
   .raven {
     max-width: 30vw;
     margin-top: 4vh;
@@ -547,10 +539,6 @@
   .contactLinks a,
   .contactLinks .contact-email {
     font-size: 3.5vw;
-  }
-
-  .contactLinks a:hover {
-    filter: sepia(100%) saturate(600%);
   }
 
   .raven {
