@@ -142,8 +142,8 @@
   }
 
   .detailsList li {
+    --list-icon-size: 15px;
     padding-left: 20px; /* Space for the list item marker */
-    margin-bottom: 8px; /* Add some bottom margin for spacing between items */
     background-size: 15px 15px; /* Set the size of the background image */
   }
 

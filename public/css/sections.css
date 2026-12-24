@@ -305,11 +305,12 @@
 }
 
 .detailsList li {
+  --list-icon-size: 14px;
   font-weight: normal;
   padding-left: 20px; /* Space for the list item marker */
-  margin-bottom: 8px; /* Add some bottom margin for spacing between items */
-  background: url("../img/listIcon.jpg") no-repeat left 2px; /* Set custom image as background */
-  background-size: 14px 14px; /* Set the size of the background image */
+  margin-bottom: 2px; /* Add some bottom margin for spacing between items */
+  background: url("../img/listIcon.jpg") no-repeat left calc((1lh - var(--list-icon-size)) / 2 - 1px); /* Set custom image as background */
+  background-size: var(--list-icon-size) var(--list-icon-size); /* Set the size of the background image */
 }
 
 .contact-section .contact-section-logo {
