@@ -5,6 +5,12 @@
     --bar-height: 4px;
   }
 
+  .navbar-shell {
+    position: static;
+    height: auto;
+    z-index: auto;
+  }
+
   .mobile-navbar-background {
     display: block;
     position: fixed;
@@ -14,6 +20,7 @@
     width: 100%;
     height: 60px;
     background-color: rgb(0, 0, 0);
+    border-bottom: 1px solid #333;
   }
 
   .home-experience {
@@ -38,6 +45,7 @@
     translate: -100%;
     padding-top: calc(var(--hamburger-height) + 5px + 2rem);
     background-color: rgb(0, 0, 0);
+    border-bottom: none;
     height: 100vh;
     width: 100%;
   }
@@ -56,6 +64,7 @@
   }
 
   .navbar-social-links {
+    position: fixed;
     top: 15px;
     right: auto;
     left: 1rem;

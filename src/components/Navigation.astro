@@ -8,26 +8,28 @@ const navbarSocialLinks = socialLinks.filter(({ label }) =>
 );
 ---
 
-<div class="mobile-navbar-background" aria-hidden="true"></div>
-<label class="hamburger-menu" for="hamburgerCheckbox">
-  <input type="checkbox" id="hamburgerCheckbox" aria-label="Open navigation" />
-</label>
-<aside class="menubar">
-  <nav aria-label="Main navigation">
-    <a class="logo" href="#home" aria-label="Home">
-      <Image src={navLogo} alt="Ben McCabe logo" height={50} densities={[1, 2]} quality={90} draggable="false" />
-    </a>
-    {navigation.map((item) => (
-      <a class="navItem" href={item.href}>
-        <Image src={item.image} alt={item.label} height={50} densities={[1, 2]} quality={90} draggable="false" />
+<div class="navbar-shell">
+  <div class="mobile-navbar-background" aria-hidden="true"></div>
+  <label class="hamburger-menu" for="hamburgerCheckbox">
+    <input type="checkbox" id="hamburgerCheckbox" aria-label="Open navigation" />
+  </label>
+  <aside class="menubar">
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Home">
+        <Image src={navLogo} alt="Ben McCabe logo" height={50} densities={[1, 2]} quality={90} draggable="false" />
+      </a>
+      {navigation.map((item) => (
+        <a class="navItem" href={item.href}>
+          <Image src={item.image} alt={item.label} height={50} densities={[1, 2]} quality={90} draggable="false" />
+        </a>
+      ))}
+    </nav>
+  </aside>
+  <div class="navbar-social-links">
+    {navbarSocialLinks.map(({ label, href, image: Icon }) => (
+      <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+        <Icon class="iconImg" />
       </a>
     ))}
-  </nav>
-</aside>
-<div class="navbar-social-links">
-  {navbarSocialLinks.map(({ label, href, image: Icon }) => (
-    <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
-      <Icon class="iconImg" />
-    </a>
-  ))}
+  </div>
 </div>
