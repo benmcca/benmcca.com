@@ -1,0 +1,27 @@
+---
+const { group } = Astro.props;
+import { Image } from "astro:assets";
+---
+
+<div class="companyGroup">
+  <div class="entryHeader">
+    <div class="image-section">
+      <Image class="company-logo" src={group.logo} alt={`${group.company} logo`} loading="lazy" />
+    </div>
+    <div class="companyHeading">
+      <div class="companyName">{group.company}</div>
+      <div class="companyDuration">{group.duration}</div>
+    </div>
+  </div>
+  <div class="entryBody">
+    {group.roles.map((role) => (
+      <div class="positionName">
+        {role.role}
+        <div class="date">{role.date} {role.current && <span class="current">Present</span>}</div>
+        <ul class="detailsList">
+          {role.details.map((detail) => <li class="detailsListItem">{detail}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>

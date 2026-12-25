@@ -4,24 +4,29 @@ import { Image } from "astro:assets";
 ---
 
 <div class={education ? "schoolName" : "positionName"}>
-  <div class="image-section">
-    <Image class="company-logo" src={entry.logo} alt={`${education ? entry.school : entry.company} logo`} loading="lazy" />
-  </div>
-  <div class="title-section">
+  <div class="entryHeader">
+    <div class="image-section">
+      <Image class="company-logo" src={entry.logo} alt={`${education ? entry.school : entry.company} logo`} loading="lazy" />
+    </div>
     {education ? (
-      <>
+      <div class="schoolHeading">
         <div class="school">{entry.school}</div>
-        <div class="degree">
-          {entry.degree}<br />
-          {entry.credential}<br />
-          <span class="grad">{entry.date} {entry.current && <span class="current">Present</span>}</span>
-        </div>
-      </>
+        <div class="schoolCredential">{entry.credential}</div>
+      </div>
     ) : (
-      <>
+      <div>
         {entry.role}<span class="company">, {entry.company}</span>
+      </div>
+    )}
+  </div>
+  <div class="entryBody">
+    {education ? (
+      <div class="degree">
+        <div class="program">{entry.degree}</div>
         <div class="date">{entry.date} {entry.current && <span class="current">Present</span>}</div>
-      </>
+      </div>
+    ) : (
+      <div class="date">{entry.date} {entry.current && <span class="current">Present</span>}</div>
     )}
     <ul class="detailsList">
       {entry.details.map((detail) => <li class="detailsListItem">{detail}</li>)}

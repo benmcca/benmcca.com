@@ -4,7 +4,8 @@ import Navigation from "../components/Navigation.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ExperienceEntry from "../components/ExperienceEntry.astro";
-import { aboutImages, education, experience, projects, socialLinks } from "../data/content.js";
+import ExperienceCompany from "../components/ExperienceCompany.astro";
+import { aboutImages, education, experience, groupExperienceByCompany, projects, socialLinks } from "../data/content.js";
 import { getImage, Image } from "astro:assets";
 import helloImage from "../assets/images/hello.png";
 import aboutMePaper from "../assets/images/aboutmePaper.png";
@@ -13,6 +14,7 @@ import experiencePaper from "../assets/images/experiencePaper.png";
 import contactPaper from "../assets/images/contactPaper.png";
 
 const profileSocialLinks = socialLinks.filter(({ label }) => label !== "Email");
+const experienceGroups = groupExperienceByCompany(experience);
 const optimizedAboutImages = Object.fromEntries(
   await Promise.all(
     Object.entries(aboutImages).map(async ([key, image]) => [key, {
@@ -84,13 +86,13 @@ const optimizedAboutImages = Object.fromEntries(
       <section class="experience-section" id="experience">
         <SectionHeader image={experiencePaper} alt="Experience" className="experience-section-logo" />
         <div class="experience-text">
-          <h2 class="section-title">Education</h2>
+          <h2 class="section-title"><span>Education</span></h2>
           <div class="section-text">
             {education.map((entry) => <ExperienceEntry entry={entry} education />)}
           </div>
-          <h2 class="section-title">Professional Experience</h2>
+          <h2 class="section-title"><span>Professional Experience</span></h2>
           <div class="section-text">
-            {experience.map((entry) => <ExperienceEntry entry={entry} />)}
+            {experienceGroups.map((group) => <ExperienceCompany group={group} />)}
           </div>
         </div>
       </section>

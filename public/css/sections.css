@@ -176,8 +176,7 @@
   margin-top: 5px;
 }
 
-.project-dates,
-.experience-section .degree {
+.project-dates {
   color: var(--muted);
   font-weight: bold;
   font-size: 16px;
@@ -237,33 +236,59 @@
   .experience-section .section-text > :first-child {
     margin-top: 18px;
   }
+
+  .experience-section .section-title span {
+    display: block;
+    position: sticky;
+    top: calc(var(--menubar-height) + 20px);
+  }
 }
 
 .experience-section .school,
-.positionName {
+.companyName {
   font-weight: bold;
   font-size: 25px;
+}
+
+.positionName,
+.experience-section .program {
+  font-weight: bold;
+  font-size: 20px;
 }
 
 .experience-section .degree {
   margin-bottom: 10px;
 }
 
-.experience-section .degree .grad {
-  font-weight: bold;
-  font-style: italic;
-  color: var(--muted);
-}
-
 .schoolName,
-.positionName {
+.companyGroup {
   display: flex;
+  flex-direction: column;
   padding-top: 10px;
   padding-bottom: 10px;
 }
 
+.entryHeader {
+  display: flex;
+  align-items: center;
+}
+
+.entryBody {
+  padding-top: 12px;
+  padding-left: 58px;
+}
+
+.companyGroup .positionName:not(:last-child) .detailsList {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.companyGroup .positionName + .positionName {
+  padding-top: 12px;
+}
+
 .company-logo {
-  width: 70px;
+  width: 48px;
   max-width: none;
   height: auto;
   margin-right: 10px;
@@ -282,18 +307,14 @@
   min-width: 0;
 }
 
-.positionName .company,
-.positionName .date {
+.positionName .date,
+.degree .date,
+.companyDuration,
+.schoolCredential {
   color: var(--muted);
-  font-style: italic;
-}
-
-.positionName .company {
-  font-size: 18px;
-}
-
-.positionName .date {
   font-size: 16px;
+  font-weight: bold;
+  font-style: italic;
   padding-top: 2px;
 }
 
@@ -302,6 +323,10 @@
   padding: 0;
   padding-bottom: 15px;
   margin: 10px 0 0;
+}
+
+.experience-section .detailsList {
+  margin-left: 14px;
 }
 
 .detailsList li {

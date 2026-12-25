@@ -94,7 +94,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto;
-    grid-row-gap: 10px;
+    grid-row-gap: 18px;
     margin-top: 0vh;
   }
 
@@ -103,6 +103,7 @@
     padding: 0px;
     padding-left: 0px;
     padding-top: 15px;
+    margin-bottom: 0;
     text-align: left;
     border-right: 0px solid var(--muted);
     border-bottom: 1px solid var(--muted);
@@ -114,28 +115,55 @@
 
   .experience-section .school {
     font-weight: bold;
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .experience-section .degree {
-    color: var(--muted);
-    font-size: 16px;
     margin-bottom: 10px;
   }
 
-  .positionName {
+  .experience-section .program {
     font-weight: bold;
-    font-size: 20px;
+    font-size: 18px;
+  }
+
+  .company-logo {
+    width: 40px;
+  }
+
+  .entryBody {
+    padding-left: 50px;
+  }
+
+  .schoolName,
+  .companyGroup {
     padding-top: 0px;
     padding-bottom: 10px;
   }
 
-  .positionName .company {
-    font-size: 16px;
-    color: var(--muted);
+  .companyName {
+    font-weight: bold;
+    font-size: 20px;
   }
 
-  .positionName .date {
+  .positionName {
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .companyGroup .positionName:not(:last-child) .detailsList {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .companyGroup .positionName + .positionName {
+    padding-top: 12px;
+  }
+
+  .positionName .date,
+  .degree .date,
+  .companyDuration,
+  .schoolCredential {
     color: var(--muted);
     font-size: 14px;
     padding-top: 2px;
@@ -207,6 +235,7 @@
   .experience-section .experience-text {
     margin-left: 0vh;
     margin-right: 0vh;
+    grid-row-gap: 14px;
   }
 
   .detailsList {
@@ -214,6 +243,11 @@
     padding: 0;
     padding-bottom: 15px;
     margin: 10px 0 0;
+  }
+
+  .companyGroup .positionName:not(:last-child) .detailsList {
+    padding-bottom: 0;
+    margin-bottom: 0;
   }
 
   .contact-section .contact-section-logo {
@@ -288,6 +322,11 @@
     margin: 10px 0 0;
   }
 
+  .companyGroup .positionName:not(:last-child) .detailsList {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
   .contact-section .contact-section-logo {
     width: 50vw;
   }
@@ -358,6 +397,11 @@
     list-style-type: none; /* Remove default list styles */
     padding: 0;
     margin: 10px 0 20px;
+  }
+
+  .companyGroup .positionName:not(:last-child) .detailsList {
+    padding-bottom: 0;
+    margin-bottom: 0;
   }
 
   .contact-section .contact-section-logo {

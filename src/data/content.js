@@ -143,7 +143,7 @@ export const experience = [
     role: "Software Engineer Intern",
     company: "Colgate-Palmolive",
     logo: colgateLogo,
-    date: "Sept. '23 - May '24",
+    date: "Sept. '24 - May '25",
     details: [
       "Web tool to display up to date nutrition information for products on online retailers",
     ],
@@ -195,6 +195,110 @@ export const experience = [
     ],
   },
 ];
+
+const MONTHS = {
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+};
+
+const parseMonthYear = (value) => {
+  const match = value.trim().match(/^([A-Za-z]+)\.?\s+'(\d{2})$/);
+  if (!match) {
+    throw new Error(`Unable to parse experience date: ${value}`);
+  }
+
+  const month = MONTHS[match[1].toLowerCase()];
+  if (month === undefined) {
+    throw new Error(`Unable to parse experience month: ${value}`);
+  }
+
+  return { year: 2000 + Number(match[2]), month };
+};
+
+const monthIndex = ({ year, month }) => year * 12 + month;
+
+const currentMonthYear = () => {
+  const now = new Date();
+  return { year: now.getFullYear(), month: now.getMonth() };
+};
+
+const parseRoleRange = (role) => {
+  const [startRaw, endRaw = ""] = role.date.split("-").map((part) => part.trim());
+  return {
+    start: parseMonthYear(startRaw),
+    end: role.current || !endRaw ? currentMonthYear() : parseMonthYear(endRaw),
+  };
+};
+
+const formatDuration = (months) => {
+  const total = Math.max(1, months);
+  const years = Math.floor(total / 12);
+  const remainingMonths = total % 12;
+  const parts = [];
+
+  if (years) {
+    parts.push(`${years} yr${years === 1 ? "" : "s"}`);
+  }
+
+  if (remainingMonths) {
+    parts.push(`${remainingMonths} mo`);
+  }
+
+  return parts.join(" ");
+};
+
+const getRoleDurationMonths = (role) => {
+  const { start, end } = parseRoleRange(role);
+  return Math.max(1, monthIndex(end) - monthIndex(start));
+};
+
+const getCompanyDuration = (roles) =>
+  formatDuration(roles.reduce((total, role) => total + getRoleDurationMonths(role), 0));
+
+export const groupExperienceByCompany = (entries) => {
+  const groups = [];
+  const indexByCompany = new Map();
+
+  for (const entry of entries) {
+    if (!indexByCompany.has(entry.company)) {
+      indexByCompany.set(entry.company, groups.length);
+      groups.push({
+        company: entry.company,
+        logo: entry.logo,
+        roles: [],
+      });
+    }
+
+    groups[indexByCompany.get(entry.company)].roles.push(entry);
+  }
+
+  return groups.map((group) => ({
+    ...group,
+    duration: getCompanyDuration(group.roles),
+  }));
+};
 
 export const aboutImages = {
   default: { src: aboutMe, rotation: "-2deg" },
