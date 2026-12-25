@@ -7,10 +7,24 @@ const setupNavigation = () => {
   let isManualScroll = false;
   let manualScrollTimer;
 
-  const getOffset = () =>
+  const getNavbarOffset = () =>
     window.innerWidth <= 1024
       ? 60
       : (document.querySelector(".menubar")?.offsetHeight ?? 0);
+
+  const getSectionScrollGap = (sectionId) => {
+    if (sectionId === "home" || sectionId === "contact") return 0;
+    return (
+      Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--section-scroll-gap",
+        ),
+      ) || 0
+    );
+  };
+
+  const getOffset = (sectionId) =>
+    getNavbarOffset() + getSectionScrollGap(sectionId);
 
   const setActiveLink = (activeLink) => {
     sectionLinks.forEach((link) => {
@@ -27,7 +41,8 @@ const setupNavigation = () => {
   const updateActiveLink = () => {
     if (isManualScroll) return; // don't fight the click-triggered scroll
 
-    const currentPosition = window.scrollY + getOffset() + 1;
+    const currentPosition =
+      window.scrollY + getNavbarOffset() + getSectionScrollGap() + 1;
     let activeSection = sections[0];
 
     if (
@@ -53,7 +68,7 @@ const setupNavigation = () => {
       if (!target) return;
 
       event.preventDefault();
-      const offset = getOffset();
+      const offset = getOffset(target.id);
       const destination = Math.max(0, target.offsetTop - offset);
 
       // Lock the active link immediately so scroll events don't override it
