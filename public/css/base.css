@@ -199,6 +199,19 @@ a:visited {
   translate: 0;
 }
 
+html.menu-open,
+body.menu-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.menu-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
 .home-experience {
   position: relative;
   height: 100svh;

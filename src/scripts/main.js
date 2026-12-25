@@ -6,9 +6,42 @@ const setupNavigation = () => {
 
   let isManualScroll = false;
   let manualScrollTimer;
+  let lockedScrollY = 0;
+  let isPageScrollLocked = false;
+
+  const isCompactNav = () => window.innerWidth <= 1024;
+
+  const lockPageScroll = () => {
+    if (isPageScrollLocked || !isCompactNav()) return;
+
+    lockedScrollY = window.scrollY;
+    isPageScrollLocked = true;
+    document.documentElement.classList.add("menu-open");
+    document.body.classList.add("menu-open");
+    document.body.style.top = `-${lockedScrollY}px`;
+  };
+
+  const unlockPageScroll = () => {
+    if (!isPageScrollLocked) return;
+
+    isPageScrollLocked = false;
+    document.documentElement.classList.remove("menu-open");
+    document.body.classList.remove("menu-open");
+    document.body.style.top = "";
+    window.scrollTo(0, lockedScrollY);
+    updateActiveLink();
+  };
+
+  const syncMenuScrollLock = () => {
+    if (checkbox?.checked && isCompactNav()) {
+      lockPageScroll();
+    } else {
+      unlockPageScroll();
+    }
+  };
 
   const getNavbarOffset = () =>
-    window.innerWidth <= 1024
+    isCompactNav()
       ? 60
       : (document.querySelector(".menubar")?.offsetHeight ?? 0);
 
@@ -39,7 +72,7 @@ const setupNavigation = () => {
   };
 
   const updateActiveLink = () => {
-    if (isManualScroll) return; // don't fight the click-triggered scroll
+    if (isManualScroll || isPageScrollLocked) return; // don't fight click-scroll or a locked menu
 
     const currentPosition =
       window.scrollY + getNavbarOffset() + getSectionScrollGap() + 1;
@@ -68,6 +101,10 @@ const setupNavigation = () => {
       if (!target) return;
 
       event.preventDefault();
+
+      if (checkbox) checkbox.checked = false;
+      unlockPageScroll();
+
       const offset = getOffset(target.id);
       const destination = Math.max(0, target.offsetTop - offset);
 
@@ -83,8 +120,6 @@ const setupNavigation = () => {
         top: destination,
         behavior: "smooth",
       });
-
-      if (checkbox) checkbox.checked = false;
 
       const release = () => {
         isManualScroll = false;
@@ -115,8 +150,16 @@ const setupNavigation = () => {
     });
   });
 
+  checkbox?.addEventListener("change", syncMenuScrollLock);
+
   window.addEventListener("scroll", updateActiveLink, { passive: true });
-  window.addEventListener("resize", updateActiveLink);
+  window.addEventListener("resize", () => {
+    if (!isCompactNav() && checkbox?.checked) {
+      checkbox.checked = false;
+    }
+    syncMenuScrollLock();
+    updateActiveLink();
+  });
   updateActiveLink();
 };
 
