@@ -3,6 +3,7 @@
   :root {
     --bar-width: 30px;
     --bar-height: 4px;
+    --date-font-size: 14px;
   }
 
   .navbar-shell {
@@ -176,7 +177,6 @@
   .companyDuration,
   .schoolCredential {
     color: var(--muted);
-    font-size: 14px;
     padding-top: 2px;
   }
 

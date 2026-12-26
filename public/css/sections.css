@@ -196,7 +196,7 @@
 .project-dates {
   color: var(--muted);
   font-weight: bold;
-  font-size: 16px;
+  font-size: var(--date-font-size);
   white-space: nowrap;
 }
 
@@ -344,7 +344,7 @@
 .companyDuration,
 .schoolCredential {
   color: var(--muted);
-  font-size: 16px;
+  font-size: var(--date-font-size);
   font-weight: bold;
   font-style: italic;
   padding-top: 2px;
