@@ -186,7 +186,7 @@
 
 .project-title {
   min-width: 0;
-  font-size: 24px;
+  font-size: var(--position-font-size);
   font-style: italic;
   font-weight: bold;
   color: var(--text);
@@ -285,7 +285,7 @@
 .positionName,
 .experience-section .program {
   font-weight: bold;
-  font-size: 20px;
+  font-size: var(--position-font-size);
 }
 
 .experience-section .degree {

@@ -11,6 +11,7 @@
   --text: rgb(230, 230, 230);
   --muted: rgb(176, 176, 176);
   --date-font-size: 16px;
+  --position-font-size: 20px;
   --accent-yellow: rgb(255, 253, 122);
   --ease: cubic-bezier(0.17, 0.75, 0.58, 0.95);
   --hover-transition: 0.2s all var(--ease);

@@ -4,6 +4,7 @@
     --bar-width: 30px;
     --bar-height: 4px;
     --date-font-size: 14px;
+    --position-font-size: 18px;
   }
 
   .navbar-shell {
@@ -98,10 +99,6 @@
     transform: rotate(-2deg);
   }
 
-  .project-title {
-    font-size: 18px;
-  }
-
   .experience-section .experience-text {
     display: grid;
     grid-template-columns: 1fr;
@@ -134,11 +131,6 @@
     margin-bottom: 10px;
   }
 
-  .experience-section .program {
-    font-weight: bold;
-    font-size: 18px;
-  }
-
   .company-logo {
     width: 40px;
   }
@@ -156,11 +148,6 @@
   .companyName {
     font-weight: bold;
     font-size: 20px;
-  }
-
-  .positionName {
-    font-weight: bold;
-    font-size: 18px;
   }
 
   .companyGroup .positionName:not(:last-child) .detailsList {
