@@ -187,6 +187,7 @@
   /* Styles for screens up to 600px wide (e.g., phones) */
   :root {
     --section-gap: 2em;
+    --body-font-size: 16px;
   }
 
   .home-container {
@@ -217,8 +218,11 @@
     margin-top: 2vh;
   }
 
+  .about-headline {
+    font-size: 28px;
+  }
+
   .about-text {
-    font-size: 18px;
     line-height: 1.4;
   }
 
