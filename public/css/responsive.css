@@ -198,8 +198,9 @@
     height: auto;
   }
 
-  .home-arrow video {
-    width: 150px;
+  #arrowGif {
+    width: 124px;
+    max-width: 124px;
   }
 
   .centered-content img {
@@ -286,8 +287,9 @@
     padding: 4em;
   }
 
-  .home-arrow video {
-    width: 175px;
+  #arrowGif {
+    width: 136px;
+    max-width: 136px;
   }
 
   .about-section .about-section-logo {

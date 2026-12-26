@@ -253,8 +253,12 @@ body.menu-open {
 }
 
 #arrowGif {
-  width: clamp(150px, 165px, 180px);
+  width: 165px;
+  max-width: 165px;
   height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .background {
