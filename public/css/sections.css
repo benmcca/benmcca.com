@@ -145,13 +145,15 @@
   z-index: 1;
 }
 
-.project-card:hover {
-  border-color: rgb(60, 60, 60);
-}
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: rgb(60, 60, 60);
+  }
 
-.project-card:hover::before {
-  opacity: 1;
-  transform: scale(1);
+  .project-card:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .project-thumbnail-link {
@@ -214,8 +216,10 @@
   margin-top: 10px;
 }
 
-.project-card:hover .project-external-icon {
-  color: var(--accent-yellow);
+@media (hover: hover) {
+  .project-card:hover .project-external-icon {
+    color: var(--accent-yellow);
+  }
 }
 
 .experience-section .experience-section-logo {
