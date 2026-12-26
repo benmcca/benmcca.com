@@ -60,9 +60,11 @@
   transition: var(--hover-transition);
 }
 
-.iconImg:hover {
-  color: var(--accent-yellow);
-  scale: 1.1;
+@media (hover: hover) {
+  .iconImg:hover {
+    color: var(--accent-yellow);
+    scale: 1.1;
+  }
 }
 
 .about-text span {
