@@ -103,7 +103,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto;
-    grid-row-gap: 18px;
+    grid-row-gap: 0;
     margin-top: 0vh;
   }
 
@@ -118,8 +118,18 @@
     border-bottom: 1px solid #444;
   }
 
+  .experience-section .section-text + .section-title {
+    margin-top: 0;
+    padding-top: 8px;
+  }
+
+  .experience-section .experience-text > .section-text:first-of-type > :last-child {
+    padding-bottom: 22px;
+  }
+
   .experience-section .section-text {
     padding-left: 0px;
+    padding-top: 18px;
   }
 
   .experience-section .school {
@@ -238,7 +248,11 @@
   .experience-section .experience-text {
     margin-left: 0vh;
     margin-right: 0vh;
-    grid-row-gap: 14px;
+    grid-row-gap: 0;
+  }
+
+  .experience-section .section-text {
+    padding-top: 14px;
   }
 
   .detailsList {
@@ -392,7 +406,7 @@
     display: grid;
     grid-template-columns: 1fr 5fr;
     grid-template-rows: auto auto;
-    grid-row-gap: 40px;
+    grid-row-gap: 8px;
     margin-left: 10vh;
     margin-right: 10vh;
   }

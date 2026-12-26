@@ -247,7 +247,7 @@
   display: grid;
   grid-template-columns: 1fr 5fr;
   grid-template-rows: auto auto;
-  grid-row-gap: 40px;
+  grid-row-gap: 8px;
   margin-left: 15vh;
   margin-right: 15vh;
 }
@@ -265,6 +265,15 @@
 
 .experience-section .section-text {
   padding-left: 30px;
+}
+
+.experience-section .experience-text > .section-text:first-of-type > :last-child {
+  padding-bottom: 10px;
+}
+
+.experience-section .experience-text > .section-text:first-of-type > :last-child .detailsList {
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 /* Heading margin pushes the side rule down; nudge only the first entry below it. */
