@@ -363,6 +363,10 @@
   padding-top: 2px;
 }
 
+.current {
+  color: var(--accent-yellow);
+}
+
 .detailsList {
   list-style-type: none; /* Remove default list styles */
   padding: 0;
