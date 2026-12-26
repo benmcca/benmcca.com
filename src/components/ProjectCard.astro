@@ -5,6 +5,9 @@ import ExternalLinkIcon from "../assets/images/externalLinkIcon.svg";
 ---
 
 <a class="project-card" href={href} target="_blank" rel="noreferrer">
+  <span class="project-thumbnail-link">
+    <Image class="project-thumbnail" src={image} alt={`${title} project preview`} loading="lazy" />
+  </span>
   <div class="project-header">
     <div class="project-heading">
       <div class="project-title">{title}</div>
@@ -12,8 +15,5 @@ import ExternalLinkIcon from "../assets/images/externalLinkIcon.svg";
     </div>
     <ExternalLinkIcon class="project-external-icon" aria-hidden="true" />
   </div>
-  <span class="project-thumbnail-link">
-    <Image class="project-thumbnail" src={image} alt={`${title} project preview`} loading="lazy" />
-  </span>
   <div class="project-description">{description}</div>
 </a>
