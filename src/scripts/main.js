@@ -275,8 +275,19 @@ const balanceProjectRows = () => {
   );
 };
 
+const setupArrowGif = () => {
+  const arrow = document.querySelector("#arrowGif");
+  const gifSrc = arrow?.dataset.gifSrc;
+  if (!arrow || !gifSrc) return;
+
+  window.setTimeout(() => {
+    arrow.src = gifSrc;
+  }, 500);
+};
+
 setupNavigation();
 setupAboutImage();
 setupPressAnimations();
+setupArrowGif();
 balanceProjectRows();
 window.addEventListener("resize", balanceProjectRows);

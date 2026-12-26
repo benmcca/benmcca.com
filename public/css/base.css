@@ -256,6 +256,7 @@ body.menu-open {
   width: 165px;
   max-width: 165px;
   height: auto;
+  background-color: black;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
