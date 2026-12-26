@@ -247,19 +247,22 @@ const balanceProjectRows = () => {
 
   const styles = getComputedStyle(container);
   const gap = parseFloat(styles.getPropertyValue("--project-gap")) || 16;
-  const minCard = parseFloat(styles.getPropertyValue("--project-card-min")) || 340;
+  const minCard = parseFloat(styles.getPropertyValue("--project-card-min")) || 300;
+  const minWide =
+    parseFloat(styles.getPropertyValue("--project-card-min-wide")) || 340;
   const maxCard = parseFloat(styles.getPropertyValue("--project-card-max")) || 680;
   const widthFor = (columns) => (available - (columns - 1) * gap) / columns;
+  const minFor = (columns) => (columns >= 3 ? minWide : minCard);
 
   let fitting = 1;
-  while (fitting < count && widthFor(fitting + 1) >= minCard) {
+  while (fitting < count && widthFor(fitting + 1) >= minFor(fitting + 1)) {
     fitting += 1;
   }
 
   let needed = 1;
   while (needed < count) {
     const roomForAnother =
-      widthFor(needed) > maxCard && widthFor(needed + 1) >= minCard;
+      widthFor(needed) > maxCard && widthFor(needed + 1) >= minFor(needed + 1);
     if (!roomForAnother) break;
     needed += 1;
   }
